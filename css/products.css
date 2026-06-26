@@ -1,0 +1,240 @@
+/* ─────────────────────────────────────────
+   PRODUCTS.CSS — iconic products carousel
+───────────────────────────────────────── */
+
+.products {
+  background: var(--white);
+  padding: var(--spacing-xl) 0 var(--spacing-xxl);
+  position: relative;
+}
+
+.products__header {
+  padding: 0 var(--spacing-l);
+  margin-bottom: var(--spacing-m);
+}
+
+/* ── Scrollable track ── */
+.products__track {
+  display: flex;
+  overflow-x: scroll;
+  scrollbar-width: none;
+  padding: 0 0 var(--spacing-s);
+}
+.products__track::-webkit-scrollbar { display: none; }
+
+/* ── Single product tile ──
+     Sized smaller/more modest per the real page screenshot —
+     tiles are roughly square and noticeably less dominant
+     than a full-bleed viewport-height carousel. */
+.product-tile {
+  flex: 0 0 500px;
+  cursor: pointer;
+}
+
+/* image box — 1:1 ratio matching real site, soft studio-style
+   gradient background instead of flat gray (replicates RIMOWA's
+   product-tile-bg.jpg vignette without an extra image asset) */
+.product-tile__imgs {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(to bottom, #eeeeee 0%, #fafafa 45%, #fafafa 75%, #f0f0f0 100%);
+  overflow: hidden;
+}
+
+.product-tile__imgs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* ── Color-swap + per-color hover (no JS) ──
+   Each tile has one radio per color, and two <img> per color
+   (data-state="default" / "hover"). The radio's :checked state
+   picks which color's image-pair is shown; :hover on the tile
+   picks default vs hover within that pair. Rules generated
+   programmatically — see /home/claude/css_gen/generate.py. */
+.product-tile input[type="radio"] { display: none; }
+.product-tile label.swatch { cursor: pointer; display: block; }
+
+/* trunk */
+#trunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#trunk-black:checked ~ .product-tile__swatches label[for="trunk-black"] { border-color: var(--black); }
+#trunk-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunk-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunk-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="hover"] { opacity: 1; }
+#trunk-green:checked ~ .product-tile__swatches label[for="trunk-green"] { border-color: var(--black); }
+
+/* checkinm1 */
+#checkinm1-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm1-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm1-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="hover"] { opacity: 1; }
+#checkinm1-silver:checked ~ .product-tile__swatches label[for="checkinm1-silver"] { border-color: var(--black); }
+#checkinm1-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm1-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm1-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#checkinm1-black:checked ~ .product-tile__swatches label[for="checkinm1-black"] { border-color: var(--black); }
+#checkinm1-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm1-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm1-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="hover"] { opacity: 1; }
+#checkinm1-titanium:checked ~ .product-tile__swatches label[for="checkinm1-titanium"] { border-color: var(--black); }
+
+/* checkinl */
+#checkinl-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinl-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinl-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="hover"] { opacity: 1; }
+#checkinl-green:checked ~ .product-tile__swatches label[for="checkinl-green"] { border-color: var(--black); }
+#checkinl-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinl-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinl-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="hover"] { opacity: 1; }
+#checkinl-slate:checked ~ .product-tile__swatches label[for="checkinl-slate"] { border-color: var(--black); }
+#checkinl-white:checked ~ .product-tile__imgs img[data-color="white"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinl-white:checked ~ .product-tile__imgs img[data-color="white"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinl-white:checked ~ .product-tile__imgs img[data-color="white"][data-state="hover"] { opacity: 1; }
+#checkinl-white:checked ~ .product-tile__swatches label[for="checkinl-white"] { border-color: var(--black); }
+
+/* trunkxl */
+#trunkxl-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunkxl-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunkxl-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="hover"] { opacity: 1; }
+#trunkxl-silver:checked ~ .product-tile__swatches label[for="trunkxl-silver"] { border-color: var(--black); }
+#trunkxl-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunkxl-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunkxl-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#trunkxl-black:checked ~ .product-tile__swatches label[for="trunkxl-black"] { border-color: var(--black); }
+
+/* checkinm2 */
+#checkinm2-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm2-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm2-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="hover"] { opacity: 1; }
+#checkinm2-orange:checked ~ .product-tile__swatches label[for="checkinm2-orange"] { border-color: var(--black); }
+#checkinm2-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm2-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm2-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="hover"] { opacity: 1; }
+#checkinm2-green:checked ~ .product-tile__swatches label[for="checkinm2-green"] { border-color: var(--black); }
+#checkinm2-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm2-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm2-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="hover"] { opacity: 1; }
+#checkinm2-slate:checked ~ .product-tile__swatches label[for="checkinm2-slate"] { border-color: var(--black); }
+
+/* trunkplus */
+#trunkplus-purple:checked ~ .product-tile__imgs img[data-color="purple"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunkplus-purple:checked ~ .product-tile__imgs img[data-color="purple"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunkplus-purple:checked ~ .product-tile__imgs img[data-color="purple"][data-state="hover"] { opacity: 1; }
+#trunkplus-purple:checked ~ .product-tile__swatches label[for="trunkplus-purple"] { border-color: var(--black); }
+#trunkplus-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunkplus-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunkplus-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="hover"] { opacity: 1; }
+#trunkplus-orange:checked ~ .product-tile__swatches label[for="trunkplus-orange"] { border-color: var(--black); }
+#trunkplus-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 1; }
+.product-tile:hover #trunkplus-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 0; }
+.product-tile:hover #trunkplus-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="hover"] { opacity: 1; }
+#trunkplus-green:checked ~ .product-tile__swatches label[for="trunkplus-green"] { border-color: var(--black); }
+
+/* classictrunk */
+#classictrunk-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 1; }
+.product-tile:hover #classictrunk-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="default"] { opacity: 0; }
+.product-tile:hover #classictrunk-silver:checked ~ .product-tile__imgs img[data-color="silver"][data-state="hover"] { opacity: 1; }
+#classictrunk-silver:checked ~ .product-tile__swatches label[for="classictrunk-silver"] { border-color: var(--black); }
+#classictrunk-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="default"] { opacity: 1; }
+.product-tile:hover #classictrunk-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="default"] { opacity: 0; }
+.product-tile:hover #classictrunk-titanium:checked ~ .product-tile__imgs img[data-color="titanium"][data-state="hover"] { opacity: 1; }
+#classictrunk-titanium:checked ~ .product-tile__swatches label[for="classictrunk-titanium"] { border-color: var(--black); }
+#classictrunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #classictrunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #classictrunk-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#classictrunk-black:checked ~ .product-tile__swatches label[for="classictrunk-black"] { border-color: var(--black); }
+
+/* checkinm3 */
+#checkinm3-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm3-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm3-slate:checked ~ .product-tile__imgs img[data-color="slate"][data-state="hover"] { opacity: 1; }
+#checkinm3-slate:checked ~ .product-tile__swatches label[for="checkinm3-slate"] { border-color: var(--black); }
+#checkinm3-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm3-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm3-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="hover"] { opacity: 1; }
+#checkinm3-orange:checked ~ .product-tile__swatches label[for="checkinm3-orange"] { border-color: var(--black); }
+#checkinm3-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 1; }
+.product-tile:hover #checkinm3-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="default"] { opacity: 0; }
+.product-tile:hover #checkinm3-green:checked ~ .product-tile__imgs img[data-color="green"][data-state="hover"] { opacity: 1; }
+#checkinm3-green:checked ~ .product-tile__swatches label[for="checkinm3-green"] { border-color: var(--black); }
+
+/* packingcube */
+#packingcube-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #packingcube-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #packingcube-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#packingcube-black:checked ~ .product-tile__swatches label[for="packingcube-black"] { border-color: var(--black); }
+#packingcube-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 1; }
+.product-tile:hover #packingcube-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 0; }
+.product-tile:hover #packingcube-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="hover"] { opacity: 1; }
+#packingcube-orange:checked ~ .product-tile__swatches label[for="packingcube-orange"] { border-color: var(--black); }
+
+/* toiletry */
+#toiletry-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 1; }
+.product-tile:hover #toiletry-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="default"] { opacity: 0; }
+.product-tile:hover #toiletry-orange:checked ~ .product-tile__imgs img[data-color="orange"][data-state="hover"] { opacity: 1; }
+#toiletry-orange:checked ~ .product-tile__swatches label[for="toiletry-orange"] { border-color: var(--black); }
+#toiletry-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 1; }
+.product-tile:hover #toiletry-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="default"] { opacity: 0; }
+.product-tile:hover #toiletry-black:checked ~ .product-tile__imgs img[data-color="black"][data-state="hover"] { opacity: 1; }
+#toiletry-black:checked ~ .product-tile__swatches label[for="toiletry-black"] { border-color: var(--black); }
+
+/* text info */
+.product-tile__name {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+/* swatches row */
+.product-tile__swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gray-mid);
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+.swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orange {
+  background: #f38d11;
+}
+.black {
+  background: black;
+}
+.slate {
+  background: slategray
+}
+.green {
+  background: green;
+}
+.titanium {
+  background: #878681;
+}
+.silver {
+  background: silver;
+}
+.purple {
+  background: purple;
+}

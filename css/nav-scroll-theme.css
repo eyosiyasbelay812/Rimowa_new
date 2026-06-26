@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────
+   NAV-SCROLL-THEME.CSS — single nav, transparent
+   over the hero, fading to solid white as you
+   scroll past it. Pure CSS (scroll-driven
+   animations), no JS.
+
+   SAFETY MODEL — read before editing:
+   - Every custom property below has an initial-value
+     that matches nav.css's EXISTING hardcoded colors
+     exactly. That is the FALLBACK. A browser with no
+     support for `@property` or `animation-timeline`
+     renders the nav exactly as it already looked
+     before this file existed — solid white, black text,
+     nothing breaks, nothing looks different.
+   - The animation only EXISTS inside the @supports
+     block at the bottom. If that feature query fails,
+     none of this file's animation rules apply at all.
+   - This file does not edit nav.css or hero.css. It
+     re-declares the same selectors with the same
+     specificity; because this file is linked after
+     nav.css in <head>, its color values win the
+     cascade. Deleting this file's <link> fully reverts
+     the nav to its previous look with zero side effects.
+───────────────────────────────────────── */
+
+/* ── Animatable custom properties ──
+   initial-value = exact current nav.css color for that role */
+@property --nav-bg        { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --nav-row-border{ syntax: '<color>'; inherits: true; initial-value: #e8e8e8; }
+@property --nav-locale-fg { syntax: '<color>'; inherits: true; initial-value: #666666; }
+@property --nav-logo-fg   { syntax: '<color>'; inherits: true; initial-value: #000000; }
+@property --nav-icon-fg   { syntax: '<color>'; inherits: true; initial-value: #000000; }
+@property --nav-search-fg { syntax: '<color>'; inherits: true; initial-value: #000000; }
+@property --nav-search-bd { syntax: '<color>'; inherits: true; initial-value: #e8e8e8; }
+@property --nav-search-ph { syntax: '<color>'; inherits: true; initial-value: #666666; }
+@property --nav-svg       { syntax: '<color>'; inherits: true; initial-value: #000000; }
+@property --nav-link-fg   { syntax: '<color>'; inherits: true; initial-value: #000000; }
+
+/* ── Re-declare nav.css's selectors to read from the
+   custom properties above. Same specificity as nav.css,
+   later in source order, so these values win. Only the
+   COLOR-related properties are touched — layout, spacing,
+   sizing rules are untouched and stay exactly as nav.css
+   defines them. Dropdown panels (.nav-item__dropdown and
+   everything inside) are intentionally NOT touched here —
+   they should always stay solid white / black text,
+   regardless of nav scroll state. ── */
+
+.nav {
+  background: var(--nav-bg);
+  border-bottom-color: var(--nav-row-border);
+}
+.nav__top,
+.nav__bottom {
+  border-bottom-color: var(--nav-row-border);
+}
+.nav__locale {
+  color: var(--nav-locale-fg);
+}
+.nav__logo {
+  color: var(--nav-logo-fg);
+}
+.nav__icons a,
+.nav__icons button {
+  color: var(--nav-icon-fg);
+}
+.nav__search-input {
+  color: var(--nav-search-fg);
+  border-bottom-color: var(--nav-search-bd);
+  background: transparent; /* override nav.css's white background */
+}
+.nav__search-input::placeholder {
+  color: var(--nav-search-ph);
+}
+.nav__icons svg {
+  stroke: var(--nav-svg);
+}
+.nav__bottom a {
+  color: var(--nav-link-fg);
+}
+
+/* ── Hero needs to sit at the very top of the page,
+   visually behind the nav, instead of being pushed
+   down by the nav's own box height. ── */
+.hero {
+  margin-top: -145px; /* exact height of nav__top (48px) + nav__bottom (44px) */
+}
+
+/* ── Scroll-position anchor for the nav transition.
+   A 1px marker, not the hero itself, is the timeline
+   subject — the hero is exactly 100vh (same height as
+   the viewport), and entry/exit ranges are ambiguous
+   for a subject that's exactly viewport-sized. A thin
+   marker has no such ambiguity: its entry/exit collapse
+   to one precise scroll position. ── */
+.hero-end-marker {
+  height: 1px;
+  view-timeline-name: --hero-timeline;
+  view-timeline-axis: block;
+}
+
+/* ── The actual scroll-driven transition.
+   Gated behind @supports so unsupported browsers
+   never see the "from" (transparent) state at all —
+   they just get the safe default above, permanently. ── */
+@supports (animation-timeline: view()) {
+  /* .nav, .hero-end-marker, and .hero are all siblings —
+     none is an ancestor of another. A named view-timeline
+     is only visible to the element that declares it and
+     ITS descendants by default; timeline-scope on a shared
+     ancestor (body) is what makes --hero-timeline visible
+     to .nav at all. Without this, .nav's animation-timeline
+     reference resolves to nothing, and the animation just
+     sits frozen at its first keyframe forever — which is
+     exactly the bug this line fixes. */
+  body {
+    timeline-scope: --hero-timeline;
+  }
+
+  .nav {
+    animation-name: nav-theme-shift;
+    animation-timeline: --hero-timeline;
+    animation-range: cover;
+    animation-fill-mode: both;
+    animation-duration: 1ms; /* required by spec; actual pacing comes from the timeline */
+  }
+
+  @keyframes nav-theme-shift {
+    from {
+      --nav-bg: transparent;
+      --nav-row-border: transparent;
+      --nav-locale-fg: #ffffff;
+      --nav-logo-fg: #ffffff;
+      --nav-icon-fg: #ffffff;
+      --nav-search-fg: #ffffff;
+      --nav-search-bd: rgba(255, 255, 255, 0.5);
+      --nav-search-ph: rgba(255, 255, 255, 0.7);
+      --nav-svg: #ffffff;
+      --nav-link-fg: #ffffff;
+    }
+    to {
+      --nav-bg: #ffffff;
+      --nav-row-border: #e8e8e8;
+      --nav-locale-fg: #666666;
+      --nav-logo-fg: #000000;
+      --nav-icon-fg: #000000;
+      --nav-search-fg: #000000;
+      --nav-search-bd: #e8e8e8;
+      --nav-search-ph: #666666;
+      --nav-svg: #000000;
+      --nav-link-fg: #000000;
+    }
+  }
+}

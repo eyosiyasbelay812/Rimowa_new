@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────
+   CATEGORIES.CSS — 2x2 categories grid
+───────────────────────────────────────── */
+
+.categories {
+  padding: var(--spacing-xxl) var(--spacing-l);
+}
+
+.categories__header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* ── 2x2 grid ── */
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ── Single category item ── */
+.category-item {
+  display: block;
+}
+
+.category-item__img {
+  overflow: hidden;
+  width: 100%;
+}
+.category-item__img img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.category-item:hover .category-item__img img {
+  transform: scale(1.03);
+}
+
+.category-item__label {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+}

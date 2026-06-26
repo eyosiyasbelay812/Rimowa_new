@@ -1,0 +1,48 @@
+/* ─────────────────────────────────────────
+   NEWSLETTER.CSS — email signup section
+───────────────────────────────────────── */
+
+.newsletter {
+  background: var(--gray-light);
+  padding: var(--spacing-xxl) var(--spacing-l);
+  text-align: center;
+}
+
+.newsletter__inner {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.newsletter__header {
+  margin-bottom: var(--spacing-l);
+}
+
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.newsletter__input {
+  width: 100%;
+  padding: 13px var(--spacing-s);
+  border: 1px solid var(--gray-mid);
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  outline: none;
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.newsletter__input:focus {
+  border-color: var(--black);
+}
+.newsletter__input::placeholder {
+  color: var(--gray-text);
+}
+
+.newsletter__submit {
+  align-self: center;
+  margin-top: var(--spacing-xs);
+  padding: 13px 48px;
+}

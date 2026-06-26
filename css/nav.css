@@ -1,0 +1,110 @@
+/* ─────────────────────────────────────────
+   NAV.CSS — two-row header
+───────────────────────────────────────── */
+
+/* ── Nav wrapper ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-mid);
+}
+
+/* ── Row 1: locale / logo / icons ── */
+.nav__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 var(--spacing-l);
+  height: 70px;
+  border-bottom: 1px solid var(--gray-mid);
+  position: relative;
+}
+
+.nav__locale {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--gray-text);
+  font-weight:lighter;
+}
+
+.nav__locale a:hover { color: var(--black); }
+
+.nav__logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  font-weight: 100;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.nav__icons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+}
+
+.nav__icons a,
+.nav__icons button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  transition: opacity 0.2s;
+}
+.nav__icons a:hover,
+.nav__icons button:hover { opacity: 0.6; }
+
+.nav__search-input {
+  border: none;
+  border: 1px solid var(--gray-mid);
+  outline: none;
+  font-family: var(--font);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  padding: 2px 4px;
+  width: 140px;
+  height: 35px;
+}
+.nav__search-input::placeholder { color: var(--gray-text); }
+
+.nav__icons svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke-width: 1;
+}
+
+/* ── Row 2: main nav links ── */
+.nav__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-l);
+  height: 70px;
+  gap: 65px;
+}
+
+.nav__bottom a {
+  font-size: 18px;
+  font-weight: lighter;
+  letter-spacing: 0.08em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+  white-space: nowrap;
+}
+.nav__bottom a:hover {
+  border-bottom-color: var(--black);
+}
+.label-iconic {
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.label-iconic span:first-child { color: var(--orange); }
+.label-iconic span:last-child  { color: var(--black); }
